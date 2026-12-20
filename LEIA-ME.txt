@@ -38,3 +38,17 @@ servidor parado, guarde a pasta atual com outro nome e reponha a cópia
 na pasta Muletas. O botão de cópia exporta uma fotografia em JSON
 dos dados visíveis na sessão. Não há importação automática desse ficheiro.
 Para mudar de computador leve também a pasta dados. O ZIP inicial está vazio.
+
+Android 8 ou superior
+Instale Muletas.apk e execute iniciar.sh ou iniciar.bat no computador.
+Na app indique o endereço IPv4 privado mostrado no terminal e a chave.
+Use Configurar servidor se o IP mudar. O APK abre o site em WebView,
+requer Wi-Fi e recebe as atualizações do site ao recarregar.
+Faça as cópias de segurança no computador.
+Em Definições escolha um tema ou altere individualmente as três cores.
+
+Compilar o APK em Linux
+Com JDK 17+, OpenSSL e Android SDK (platforms android-35 e build-tools
+35.0.0), defina ANDROID_HOME e execute bash android/build.sh.
+Resultado em build/Muletas.apk. Guarde em segurança uma cópia privada da
+pasta assinatura para assinar futuras atualizações. Nunca a publique.

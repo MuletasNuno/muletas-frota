@@ -40,3 +40,4 @@ function settings() {
       <button onclick="applyTheme(themes.Floresta);render()">Repor cores originais</button></article>`
 }
 applyTheme(JSON.parse(localStorage.muletasColors || 'null') || themes.Floresta)
+if (/; wv\)/.test(navigator.userAgent)) document.querySelector("aside > button").style.display = "none";
