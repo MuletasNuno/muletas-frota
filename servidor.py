@@ -8,13 +8,14 @@ import os
 from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
+os.umask(0o077)
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'dados'
 DATA.mkdir(mode=0o700, exist_ok=True)
 DATABASE = DATA / 'frota.sqlite'
 KEY = DATA / 'acesso.txt'
 if not KEY.exists():
-    KEY.write_text(secrets.token_hex(8))
+    KEY.write_text(secrets.token_hex(24))
 password = KEY.read_text().strip()
 if not password:
     sys.exit('Chave de acesso vazia.')
@@ -30,6 +31,23 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args):
         super().__init__(*args, directory=str(ROOT / 'site'))
 
+    def end_headers(self):
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('X-Frame-Options', 'DENY')
+        self.send_header('Referrer-Policy', 'no-referrer')
+        self.send_header('Content-Security-Policy',
+                         "default-src 'self'; style-src 'self' 'unsafe-inline'; "
+                         "script-src 'self' 'unsafe-inline'; object-src 'none'; "
+                         "base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
+        super().end_headers()
+
+    def send_head(self):
+        public = {'/', '/index.html', '/style.css', '/app.js', '/cores.js', '/sw.js',
+                  '/logo.png', '/192.png', '/512.png', '/app.webmanifest'}
+        if self.path.split('?')[0] not in public:
+            return self.send_error(404)
+        return super().send_head()
+
     def reply(self, status, value):
         body = json.dumps(value).encode()
         self.send_response(status)
@@ -43,7 +61,10 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path != '/api' or self.headers.get('Content-Type') != 'application/json':
             return self.send_error(400)
         host = self.headers.get('Host', '')
-        local = self.client_address[0] == '127.0.0.1' and host in (
+        origin = self.headers.get('Origin')
+        if origin and origin != 'http://' + host:
+            return self.send_error(403)
+        local = not network and self.client_address[0] == '127.0.0.1' and host in (
             f'localhost:{port}', f'127.0.0.1:{port}')
         if not local and not secrets.compare_digest(
                 self.headers.get('Authorization', '').encode(), password.encode()):
@@ -82,7 +103,7 @@ if __name__ == '__main__':
                 print(f'Telemóvel → http://{sock.getsockname()[0]}:{port}')
             except OSError:
                 print(f'Use o IP local do computador e a porta {port}')
-        print('Chave de acesso →', password)
+        print("Consulte a chave no ficheiro dados/acesso.txt")
     if '--abrir' in sys.argv:
         import webbrowser
         webbrowser.open(f'http://localhost:{port}')

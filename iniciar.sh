@@ -1,3 +1,3 @@
 #!/bin/sh
 cd "$(dirname "$0")"
-python3 servidor.py --rede --abrir
+python3 servidor.py --abrir

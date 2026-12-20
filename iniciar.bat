@@ -1,4 +1,4 @@
 @echo off
 cd /d "%~dp0"
-python servidor.py --rede --abrir
+python servidor.py --abrir
 pause

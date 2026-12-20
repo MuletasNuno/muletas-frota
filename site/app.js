@@ -1,3 +1,4 @@
+localStorage.removeItem("keyMuletas");
 const $ = selector => document.querySelector(selector);
 
 const modal = $("dialog");
@@ -30,7 +31,7 @@ async function api(body = {}) {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
-            Authorization: localStorage.keyMuletas || ""
+            Authorization: sessionStorage.keyMuletas || ""
         },
         body: JSON.stringify(body)
     });
@@ -38,7 +39,7 @@ async function api(body = {}) {
     if (response.status === 401) {
         const key = prompt(result);
         if (key) {
-            localStorage.keyMuletas = key.trim();
+            sessionStorage.keyMuletas = key.trim();
             return api(body);
         }
     }
@@ -102,7 +103,7 @@ function render(index = tab) {
     if (!tab || tab === 3) {
         html += panel(tab ? "Inventário" : "Stock baixo", [ "Material", "Local", "Disponível", "Mínimo", "Estado", "" ], (tab ? items : shortage).map(i => {
             const id = items.indexOf(i);
-            return [ escapeText(i.name) + "<small>" + escapeText(i.ref) + "</small>", escapeText(i.place), i.qty + " " + escapeText(i.unit), i.min, low(i) ? badge(i.qty ? "Repor" : "Esgotado", i.qty ? "orange" : "red") : badge("Normal"), button("Entrada / saída", "move(" + id + ")") + button("Editar", "material(" + id + ")") ];
+            return [ escapeText(i.name) + "<small>" + escapeText(i.ref) + "</small>", escapeText(i.place), Number(i.qty) + " " + escapeText(i.unit), Number(i.min), low(i) ? badge(i.qty ? "Repor" : "Esgotado", i.qty ? "orange" : "red") : badge("Normal"), button("Entrada / saída", "move(" + id + ")") + button("Editar", "material(" + id + ")") ];
         }), items.length ? "Todos os materiais estão acima do mínimo." : "Ainda não há materiais em stock.", !tab ? button("Abrir stock →", "render(3)") : "");
     }
     if (tab === 2 || tab === 4) {
@@ -211,7 +212,7 @@ function material(id) {
 
 function move(id) {
     const i = state.data.items[id];
-    edit("Movimento de stock", "<p>" + escapeText(i.name) + " · " + i.qty + " " + escapeText(i.unit) + "</p>" + '<label>Operação<select name="type"><option>Entrada</option><option>Saída</option></select></label>' + number("qty", "Quantidade", 1) + input("note", "Matrícula ou motivo (opcional)", "", "text", false), (x, d) => {
+    edit("Movimento de stock", "<p>" + escapeText(i.name) + " · " + Number(i.qty) + " " + escapeText(i.unit) + "</p>" + '<label>Operação<select name="type"><option>Entrada</option><option>Saída</option></select></label>' + number("qty", "Quantidade", 1) + input("note", "Matrícula ou motivo (opcional)", "", "text", false), (x, d) => {
         const item = d.items[id];
         item.qty += x.type === "Entrada" ? x.qty : -x.qty;
         if (!x.qty || item.qty < 0) throw Error("Quantidade inválida ou stock insuficiente.");
