@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-PT"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muletas · Gestão de frota</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="192.png">
+<link rel="icon" href="192.png">
+<link rel="stylesheet" href="style.css">
+<body>
+<aside><img src="logo.png" alt="Muletas"><nav></nav>
+<button onclick="backup()">↓ &nbsp; Cópia de segurança</button></aside>
+<main><header><small>GESTÃO DE FROTA</small><span id="today"></span></header>
+<section id="page">A ligar ao servidor…</section></main>
+<dialog><form><div id="fields"></div><p id="error"></p>
+<footer><button type="button" onclick="modal.close()">Cancelar</button><button class="primary">Guardar</button></footer></form></dialog>
+<script src="cores.js"></script>
+<script src="app.js"></script>
+</body></html>

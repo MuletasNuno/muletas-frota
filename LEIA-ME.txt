@@ -1,0 +1,40 @@
+MULETAS — Gestão de frota
+
+Extraia o ZIP para uma pasta permanente com permissão de escrita.
+Use Python 3.10 ou superior, com SQLite. Não precisa de instalar pacotes.
+
+Computador e telemóvel
+• Linux ou macOS — abra um terminal na pasta Muletas e execute sh iniciar.sh
+• Windows — instale Python com a opção PATH e abra iniciar.bat
+• O navegador abre em http://localhost:8766. Mantenha o terminal aberto.
+• Ligue o telemóvel à mesma rede privada. Abra o endereço Telemóvel
+  mostrado no terminal e introduza a chave indicada. Se necessário,
+  permita a porta TCP 8766 apenas na rede privada.
+• No Safari use Partilhar → Adicionar ao ecrã principal. No Chrome
+  procure Adicionar ao ecrã principal no menu. Por HTTP pode ser
+  apenas um atalho. A instalação completa da PWA requer HTTPS válido.
+  A aplicação precisa sempre de ligação ao computador.
+• A chave fica guardada no navegador. Use apenas dispositivos de confiança.
+  Todos os utilizadores podem editar tudo. O HTTP transmite dados e chave
+  sem cifragem. Não exponha a porta à Internet ou a redes partilhadas.
+• Para usar só no computador execute python3 servidor.py (Windows
+  python servidor.py) e abra http://localhost:8765. O acesso local é livre.
+• Para parar use Ctrl+C. Para voltar a usar, repita o arranque na mesma pasta.
+
+Começar
+1. Em Frota adicione a matrícula, modelo, km atuais e leitura prevista
+   para a próxima revisão. Atualize os km em Editar / km.
+2. Em Revisões registe a manutenção mais recente e o próximo limite.
+   O alerta aparece no painel a partir de 1 000 km antes do limite.
+3. Em Stock use referências únicas e quantidades inteiras. Para frações,
+   escolha uma unidade mais pequena como ml. Registe separadamente
+   as peças usadas em Entrada / saída e indique a matrícula no motivo.
+4. Atualize a página para ver alterações feitas noutro dispositivo.
+
+Dados e recuperação
+A pasta dados é criada no primeiro arranque. Para uma cópia completa,
+pare o servidor e copie dados para outro disco. Para restaurar, com o
+servidor parado, guarde a pasta atual com outro nome e reponha a cópia
+na pasta Muletas. O botão de cópia exporta uma fotografia em JSON
+dos dados visíveis na sessão. Não há importação automática desse ficheiro.
+Para mudar de computador leve também a pasta dados. O ZIP inicial está vazio.

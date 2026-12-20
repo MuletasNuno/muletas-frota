@@ -1,0 +1,9 @@
+dados/
+__pycache__/
+*.sqlite*
+*.jks
+*.keystore
+*.apk
+.env*
+build/
+assinatura/
